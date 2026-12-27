@@ -154,7 +154,7 @@ def skill_shelves():
             '<div style="height: 8px; margin: 0 4px; background: #6d4728; box-shadow: inset 0 4px 0 rgba(255,255,255,.14), 0 4px 8px rgba(0,0,0,.45);"></div>')
     extras = " &middot; ".join(esc(x) for x in content.SKILL_EXTRAS)
     rows.append('<p style="margin: 0; padding: 10px 12px 0; font-size: 22px; line-height: 1.25; color: #e0c69a;">'
-                f'Smaller volumes: {extras}</p>')
+                f'Tools: {extras}</p>')
     return '<div style="display: flex; flex-direction: column;">' + "".join(rows) + "</div>"
 
 
@@ -246,7 +246,7 @@ def mobile_view():
         + "".join(f'<span class="chip book" style="--spine:{colour}">{h(s)}</span>' for s in books)
         + "</div></div>"
         for label, colour, books in content.SKILL_SHELVES)
-    skills += f'<p class="extra">Also: {" &middot; ".join(h(x) for x in content.SKILL_EXTRAS)}</p>'
+    skills += f'<p class="extra">Tools: {" &middot; ".join(h(x) for x in content.SKILL_EXTRAS)}</p>'
 
     projects = "".join(
         f'<article class="card proj"><div class="proj-top"><span class="proj-num">{h(p["num"])}</span>'

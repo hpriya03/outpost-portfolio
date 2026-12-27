@@ -48,11 +48,11 @@ INTRO = ("Hi \U0001F44B I'm a software engineer with 4+ years of experience buil
 
 # ---- the resume panel ----
 #: the resume PDF, served by DOWNLOAD PDF
-RESUME_PDF_BLOB = "/_blob/1a9b1de30421905afba885f31ada1d89"
+RESUME_PDF_BLOB = "/_blob/98738e477e50d01c735ffe8e0052e294"
 #: out/resume-page-N.png, the same PDF's pages as images (gen/resume_pages.js)
 RESUME_PAGES = [
-    "/_blob/492fcecf0795a0d3134d5efc6e3d9ade",
-    "/_blob/d2a1cc9fc8aedec20c73e61c9aaf628f",
+    "/_blob/5ceb97de3c2227e1393a7ba11f44ce81",
+    "/_blob/958d5b398776b6acad4d35f90be7f78c",
 ]
 
 # ---- the cavern panels ----
@@ -64,48 +64,66 @@ EXPERIENCE = [{'title': 'SOFTWARE DEVELOPMENT ENGINEER',
   'card': '#fdf8ec',
   'pin': '#dc2626',
   'skills': ['Ruby on Rails', 'Python', 'PostgreSQL', 'AWS', 'SQS FIFO', 'Redis', 'Apache Kafka', 'Sidekiq',
-             'Karafka', 'AWS DMS & MSK', 'Sentry', 'New Relic', 'Kibana'],
-  'bullets': ["Built and maintained backend services for ODIN, Tata 1mg's in-house warehouse and supply chain "
-              'management platform, using Ruby on Rails, Python, PostgreSQL and AWS microservices to power '
-              'inventory, order fulfilment and procurement across warehouses and retail stores',
-              'Cut P99 latency of high-traffic APIs by 75% by optimising ActiveRecord queries with eager loading, '
-              'database indexing and fewer database calls, and replaced row-by-row writes with bulk SQL in '
-              'goods-return workflows',
-              'Improved inventory reconciliation accuracy by 25%+ across 50+ vendors by processing vendor updates '
-              'in order with AWS SQS FIFO and vendor-specific message groups, tracking failed events in Redis for '
-              'retry and monitoring',
-              'Automated 500+ B2B purchase orders a month by integrating ODIN with internal finance systems and SAP '
-              'over REST, with automatic order expiry and status updates through Sidekiq and Kafka keeping '
-              'downstream services in sync',
-              'Built a centralised audit-logging pipeline on AWS DMS, MSK and Karafka capturing CDC events across '
-              'multiple tables, with an audit history of changes and user metadata',
-              'Picker-to-Packer handover automation removing a manual fulfilment step and saving ₹6 lakh/month '
-              '(~£4,600); contributed to the SKU barcoding rollout, cutting manpower costs by ₹20 lakh (~£15,500)',
-              'Delivered high-priority features alongside on-call support, resolving 15+ incidents a month with '
-              'Sentry, New Relic and Kibana, contributing to technical design, documenting in Confluence and '
-              'mentoring 3+ junior engineers']},
+             'Karafka', 'AWS DMS & MSK', 'SAP integration', 'Sentry', 'New Relic', 'Kibana'],
+  'bullets': ["Built and maintained backend services and integrations for ODIN, Tata 1mg's in-house warehouse "
+              'and supply chain management platform, using Ruby on Rails, Python, PostgreSQL and AWS '
+              'microservices to power inventory, order fulfilment and procurement across multiple warehouses '
+              'and retail stores',
+              'Improved inventory reconciliation accuracy by 25% across 200+ vendors by processing vendor '
+              'updates in order with AWS SQS FIFO and vendor-specific message groups, isolating failures per '
+              'vendor and consolidating alerts in Redis',
+              'Built a centralised audit-logging pipeline using AWS DMS, MSK and Karafka to capture CDC events '
+              'across multiple database tables, maintaining an audit history with change and user metadata to '
+              'support governance and traceability',
+              'Automated processing of 500+ B2B purchase orders a month by integrating ODIN with internal '
+              'finance systems and SAP through RESTful APIs, and built automatic order expiry and status '
+              'updates using Sidekiq and Apache Kafka, keeping downstream services in sync through event-driven'
+              ' messaging',
+              'Cut P99 latency of high-traffic APIs by 75% by optimising ActiveRecord queries through eager '
+              'loading and database indexing across goods-return workflows',
+              'Built backend automation for direct Picker-to-Packer handover from operations requirements, '
+              'removing a manual fulfilment step and saving ₹6 lakh/month (~£4,600); worked on the company-wide'
+              ' SKU barcoding rollout, which reduced manpower costs by ₹20 lakh (~£15,500)',
+              'Automated the Re-GRN (goods receipt) workflow, cutting manual effort by 40%+ and saving 15+ '
+              'minutes per GRN',
+              'Owned high-priority features end to end in parallel with on-call production support, resolving '
+              '15+ incidents a month using Sentry, New Relic and Kibana with warehouse operations teams, while '
+              'shaping technical design decisions, documenting solutions in Confluence and mentoring 2+ junior '
+              'engineers']},
  {'title': 'SOFTWARE ENGINEER',
   'where': 'Tata Digital Health · Bangalore',
   'dates': 'Jul 2021 to Oct 2022',
   'card': '#e6f1fb',
   'pin': '#2563eb',
-  'skills': ['Java', 'Spring Boot', 'Spring Data JPA', 'Hibernate', 'MySQL', 'REST APIs', 'Single Sign-On'],
-  'bullets': ['Backend REST APIs in Java, Spring Boot and Spring Data JPA/Hibernate with MySQL for a '
-              'telemedicine platform running 1,000+ consultations a day, including digital prescriptions',
-              'Clinical Decision Support (CDSS) features: demographic-based symptom prompts and doctor '
-              'matching across 4+ languages, cutting consultation setup time by 15%',
-              'Integrated Single Sign-On and appointment-reminder push notifications, and contributed to the '
-              'paid e-consultation cart-to-order and payment flow, from authentication and booking through payment']},
+  'skills': ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'MySQL', 'REST APIs',
+             'JWT', 'OAuth', 'SSO', 'Swagger / OpenAPI', 'Postman', 'Jenkins'],
+  'bullets': ["Built and maintained backend services for Tata Digital Health's telemedicine platform for online"
+              ' doctor consultations',
+              'Supported 1,000+ daily patient consultations by building and maintaining RESTful APIs using '
+              'Java, Spring Boot, Hibernate and MySQL for appointment booking and doctor discovery, with '
+              'speciality and language filters, pagination, Swagger/OpenAPI documentation and API testing using'
+              ' Postman',
+              'Secured patient authentication and streamlined paid e-consultation bookings by integrating '
+              'Spring Security, JWT, OAuth and SSO, and developing cart-to-order and payment workflows released'
+              ' through Jenkins CI/CD pipelines with unit and integration tests',
+              'Automated prescription and appointment reminder workflows by integrating consultation responses '
+              'into prescription generation, building retrieval and PDF download APIs, and scheduling reminders'
+              ' through cron jobs and push notifications',
+              'Reduced consultation setup time by 15% by developing Clinical Decision Support System (CDSS) '
+              'features with clinicians, including demographic-based symptom prompts and doctor matching across'
+              ' 4+ languages']},
  {'title': 'SOFTWARE ENGINEERING INTERN',
   'where': 'Cognizant · India',
   'dates': 'Feb 2021 to Jun 2021',
   'card': '#fdeef3',
   'pin': '#dc2626',
-  'skills': ['Java', 'Spring Boot', 'MVC', 'JUnit', 'Mockito', 'TDD'],
-  'bullets': ['Built a full-stack application end to end: a Java and Spring Boot backend with a layered MVC '
-              'design, applying OOP, SOLID and TDD with JUnit and Mockito',
-              'Led a 4-member team through Agile/Scrum sprints and earned a return offer as Programmer '
-              'Analyst Trainee']}]
+  'skills': ['Java', 'Spring MVC', 'JUnit', 'Mockito', 'TDD', 'Agile / Scrum'],
+  'bullets': ['Built a full-stack Pension Management System using Java and Spring MVC, enabling retrieval and '
+              'updating of pensioner records by national ID (Aadhaar) number',
+              'Implemented ID validation with test-first (TDD) unit tests using JUnit and Mockito, preventing '
+              'invalid record operations and improving data integrity',
+              'Led a 4-member team through Agile/Scrum sprints, coordinating planning and delivery to complete '
+              'project milestones and earn a return offer as a Programmer Analyst Trainee']}]
 
 #: the green card at the bottom of the board
 EDUCATION_CARD = {'card': '#e8f7ea',
@@ -178,16 +196,16 @@ PROJECTS = [{'num': '01',
 #: every book on a shelf shares the shelf's colour, so colour means group.
 SKILL_SHELVES = [
     ("LANGUAGES", "#9f2b2b", ["Ruby", "Java", "Python", "SQL", "JavaScript"]),
-    ("FRAMEWORKS", "#1e4f8a", ["Ruby on Rails", "Spring / Spring Boot", "Spring Data JPA", "Hibernate", "Flask"]),
-    ("DATA & MESSAGING", "#2f6b3f", ["PostgreSQL", "MySQL", "MongoDB", "Redis (caching)", "ORM", "ActiveRecord", "JDBC", "Query optimisation", "Apache Kafka", "SNS / SQS", "Sidekiq", "Karafka"]),
-    ("ARCHITECTURE", "#8a5a12", ["Microservices", "Event-driven", "Distributed systems", "REST APIs", "MVC", "OOP / OOD", "SOLID", "Design patterns"]),
-    ("CLOUD & DEVOPS", "#1f6b6b", ["AWS (EC2, S3, RDS, DMS, MSK)", "Docker", "Kubernetes", "Jenkins", "CI/CD", "Linux", "Bash"]),
-    ("TESTING", "#6b3fa0", ["JUnit", "RSpec", "Mockito", "TDD", "Unit & integration testing"]),
-    ("ML & AI", "#8a2f5e", ["PyTorch", "Hugging Face Transformers", "scikit-learn", "NumPy", "Pandas", "NLP", "Computer vision", "Generative AI", "LLMs & VLMs", "RAG", "Embeddings", "FAISS / pgvector", "PEFT / LoRA", "Model evaluation"]),
+    ("FRAMEWORKS", "#1e4f8a", ["Ruby on Rails", "Spring / Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "ActiveRecord", "Flask"]),
+    ("DATA & MESSAGING", "#2f6b3f", ["PostgreSQL", "MySQL", "MongoDB", "Redis (caching)", "JDBC", "Database design", "Query optimisation", "Apache Kafka", "AWS SNS / SQS", "Pub/Sub", "Sidekiq", "Karafka"]),
+    ("ARCHITECTURE", "#8a5a12", ["Microservices", "Event-driven", "Distributed systems", "REST APIs", "MVC", "OOP / OOD", "SOLID", "Design patterns", "DDD", "Concurrency handling", "JWT / OAuth / SSO", "Third-party integrations"]),
+    ("CLOUD & DEVOPS", "#1f6b6b", ["AWS (EC2, S3, RDS, DMS, MSK)", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD", "Feature flags & rollback", "Linux", "Bash", "Sentry", "New Relic", "Kibana", "CloudWatch"]),
+    ("TESTING & QUALITY", "#6b3fa0", ["JUnit", "RSpec", "Mockito", "TDD", "Unit & integration testing", "Code reviews"]),
+    ("ML & AI", "#8a2f5e", ["PyTorch", "Hugging Face Transformers", "scikit-learn", "NumPy", "Pandas", "Matplotlib", "NLTK", "NLP", "Computer vision", "Generative AI", "LLMs & VLMs", "RAG", "Embeddings", "FAISS / pgvector", "PEFT / LoRA", "Model evaluation"]),
 ]
 #: the line under the last shelf
-SKILL_EXTRAS = ["Sentry", "New Relic", "Kibana", "CloudWatch", "Postman", "Swagger / OpenAPI", "Git", "Bitbucket", "Jira", "Confluence",
-                "Agile & Scrum", "NLTK", "Matplotlib"]
+SKILL_EXTRAS = ["Git", "Bitbucket", "GitLab", "Postman", "Swagger / OpenAPI", "Claude Code", "ChatGPT", "Jira", "Confluence",
+                "Agile & Scrum"]
 
 #: spines on the bookshelf
 SKILL_BOOKS = ['RUBY',
